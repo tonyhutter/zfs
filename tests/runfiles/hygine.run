@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: CDDL-1.0
+#
+# This file and its contents are supplied under the terms of the
+# Common Development and Distribution License ("CDDL"), version 1.0.
+# You may only use this file in accordance with the terms of version
+# 1.0 of the CDDL.
+#
+# A full copy of the text of the CDDL should have accompanied this
+# source.  A copy of the CDDL is also available via the Internet at
+# https://opensource.org/license/CDDL-1.0.
+#
+# This run file contains a subset of functional tests which exercise
+# as much functionality as possible while still executing relatively
+# quickly.  The included tests should take no more than a few seconds
+# each to run at most.  This provides a convenient way to sanity test a
+# change before committing to a full test run which takes several hours.
+
+# Copyright 2026 by Lawrence Livermore National Security, LLC
+
+# This is a special runfile to test out zfs_hygine.ksh.  It is not meant
+# to be part of the normal ZTS test list.
+
+[DEFAULT]
+pre = setup
+quiet = False
+pre_user = root
+user = root
+timeout = 10
+post_user = root
+post = cleanup
+tags = ['functional']
+
+[tests/functional/hygine]
+tests = ['hygine_001_pos', 'hygine_002_pos']
+tags = ['functional', 'hygine']
